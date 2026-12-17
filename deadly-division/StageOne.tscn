@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dt85cjjd34fyj" path="res://Sprites/TileSheets/SpriteSheet.png" id="1_e2m6u"]
 [ext_resource type="Texture2D" uid="uid://xwen7eg5dlh1" path="res://icon.svg" id="2_ncg8p"]
 [ext_resource type="Script" uid="uid://clnbjueyh5tdi" path="res://character_body_2d.gd" id="2_nuwf8"]
+[ext_resource type="Texture2D" uid="uid://b0026j6gpbllb" path="res://Sprites/Ballsy The Ball.png" id="4_mx56i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nuwf8"]
 texture = ExtResource("1_e2m6u")
@@ -118,6 +119,12 @@ sources/0 = SubResource("TileSetAtlasSource_nuwf8")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nuwf8"]
 size = Vector2(49, 98)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mx56i"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y12cu"]
+radius = 29.017237
+
 [node name="Node2D" type="Node2D" unique_id=1217591573]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1588537482]
@@ -137,3 +144,13 @@ texture = ExtResource("2_ncg8p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2114952361]
 position = Vector2(1.5, -24)
 shape = SubResource("RectangleShape2D_nuwf8")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1931286769]
+position = Vector2(547, 328)
+physics_material_override = SubResource("PhysicsMaterial_mx56i")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=374448708]
+texture = ExtResource("4_mx56i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=861124699]
+shape = SubResource("CircleShape2D_y12cu")
